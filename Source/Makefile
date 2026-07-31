@@ -1,3 +1,5 @@
+-include config.mk
+
 TOP_DIR := ..
 SRC_DIR := $(TOP_DIR)/Source
 OBJ_DIR := $(TOP_DIR)/Objects
@@ -7,7 +9,7 @@ OUT_DIR := $(TOP_DIR)/Output
 APP_DIR := $(SRC_DIR)/Application
 LOG_DIR := $(SRC_DIR)/Logging
 
-CXX := g++
+CXX ?= g++
 CXXFLAGS := -std=c++20 -Wall -Wextra
 CXXFLAGS += -I$(APP_DIR)
 CXXFLAGS += -I$(LOG_DIR)
@@ -17,7 +19,8 @@ SRCS := $(wildcard $(SRC_DIR)/*.cpp)
 SRCS += $(wildcard $(APP_DIR)/*.cpp)
 SRCS += $(wildcard $(LOG_DIR)/*.cpp)
 OBJS := $(patsubst $(SRC_DIR)/%.cpp,$(OBJ_DIR)/%.o,$(SRCS))
-TARGET := $(OUT_DIR)/GameEngine
+EXE ?= Output
+TARGET := $(OUT_DIR)/$(EXE)
 
 all: $(TARGET)
 
