@@ -1,0 +1,59 @@
+<main class="tests-page">
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="guest-profile">
+        <div class="user-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="8" r="3.25"></circle>
+            <path d="M5.5 19a6.5 6.5 0 0 1 13 0"></path>
+          </svg>
+        </div>
+        <div class="guest-copy">
+          <span class="guest-name">Guest learner</span>
+          <span class="guest-caption">Exploring practice tests</span>
+        </div>
+      </div>
+
+      <div class="product-brand">
+        <span class="brand-mark" aria-hidden="true">TG</span>
+        <span>Topnotcher Generator</span>
+      </div>
+    </header>
+
+    <section class="page-intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow"><span aria-hidden="true"></span>Practice library</p>
+        <h1 id="page-title">Choose a test<span>.</span></h1>
+        <p class="intro-copy">Build confidence one ECE licensure topic at a time.</p>
+      </div>
+    </section>
+
+    <section class="sets-panel" aria-labelledby="sets-title">
+      <header class="sets-header">
+        <div>
+          <h2 id="sets-title">Available tests</h2>
+          <p>Pick a subject to start reviewing.</p>
+        </div>
+      </header>
+
+      <ul class="test-list">
+        <li class="test-row" *ngFor="let test of tests">
+          <span class="test-number">{{ test.number }}</span>
+          <div class="test-details">
+            <h3>{{ test.title }}</h3>
+            <p>{{ test.category }}</p>
+          </div>
+          <div class="test-metrics">
+            <span>{{ test.questionCount }} questions</span>
+            <span>{{ test.duration }}</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="page-footer">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>Guest mode · Your progress won't be saved</span>
+    </footer>
+  </div>
+</main>
