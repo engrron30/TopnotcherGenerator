@@ -196,11 +196,13 @@
   min-height: 87px;
   padding: 15px 22px;
   border-bottom: 1px solid rgba(151, 174, 211, 0.1);
-  transition: background-color 140ms ease;
+  color: inherit;
+  text-decoration: none;
 }
 
-.test-row:last-child {
-  border-bottom: 0;
+.test-row:focus-visible {
+  outline: 2px solid #82dbe2;
+  outline-offset: -2px;
 }
 
 .test-number {

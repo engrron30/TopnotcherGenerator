@@ -37,16 +37,18 @@
       </header>
 
       <ul class="test-list">
-        <li class="test-row" *ngFor="let test of tests">
-          <span class="test-number">{{ test.number }}</span>
-          <div class="test-details">
-            <h3>{{ test.title }}</h3>
-            <p>{{ test.category }}</p>
-          </div>
-          <div class="test-metrics">
-            <span>{{ test.questionCount }} questions</span>
-            <span>{{ test.duration }}</span>
-          </div>
+        <li *ngFor="let test of tests">
+          <a class="test-row" [routerLink]="['/tests', test.id, 'quiz']">
+            <span class="test-number">{{ test.number }}</span>
+            <div class="test-details">
+              <h3>{{ test.title }}</h3>
+              <p>{{ test.category }}</p>
+            </div>
+            <div class="test-metrics">
+              <span>{{ test.questions.length }} questions</span>
+              <span>{{ test.duration }}</span>
+            </div>
+          </a>
         </li>
       </ul>
     </section>
