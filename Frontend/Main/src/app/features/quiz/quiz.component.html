@@ -1,0 +1,91 @@
+<main class="quiz-page" *ngIf="topic as currentTopic">
+  <div class="quiz-shell">
+    <section class="results-view" *ngIf="isComplete; else activeQuiz" aria-labelledby="results-title">
+      <div class="results-card">
+        <p class="eyebrow"><span aria-hidden="true"></span>Quiz complete</p>
+        <h1 id="results-title">Nice work<span>.</span></h1>
+        <p class="results-topic">{{ currentTopic.title }}</p>
+
+        <div class="score-summary">
+          <strong>{{ score }}<span> / {{ currentTopic.questions.length }}</span></strong>
+          <span>correct answers</span>
+        </div>
+        <div
+          class="progress-track score-track"
+          role="progressbar"
+          aria-label="Quiz score"
+          [attr.aria-valuenow]="scorePercent"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+          <span [style.width.%]="scorePercent"></span>
+        </div>
+        <p class="result-message">{{ resultMessage }}</p>
+
+        <div class="result-actions">
+          <button class="primary-button" type="button" (click)="resetQuiz()">Take the quiz again</button>
+          <button class="secondary-button" type="button" (click)="leaveQuiz()">Leave for topic list</button>
+        </div>
+      </div>
+    </section>
+
+    <ng-template #activeQuiz>
+      <section class="quiz-content" *ngIf="currentQuestion as question">
+        <a class="back-link" routerLink="/tests">Back to topics</a>
+
+        <header class="topic-heading">
+          <p class="topic-category">{{ currentTopic.category }}</p>
+          <h1>{{ currentTopic.title }}</h1>
+        </header>
+
+        <div class="progress-heading">
+          <span>Question {{ questionIndex + 1 }} of {{ currentTopic.questions.length }}</span>
+          <span class="difficulty-badge" [ngClass]="question.difficulty.toLowerCase()">
+            {{ question.difficulty }}
+          </span>
+        </div>
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-label="Quiz progress"
+          [attr.aria-valuenow]="questionIndex + 1"
+          aria-valuemin="1"
+          [attr.aria-valuemax]="currentTopic.questions.length"
+        >
+          <span [style.width.%]="progressPercent"></span>
+        </div>
+
+        <article class="question-card" aria-labelledby="question-title">
+          <p class="question-number">QUESTION {{ currentTopic.number }}.{{ questionIndex + 1 }}</p>
+          <h2 id="question-title">{{ question.prompt }}</h2>
+
+          <div class="answer-list" role="group" aria-labelledby="question-title">
+            <button
+              class="answer-option"
+              type="button"
+              *ngFor="let option of question.options; let optionIndex = index"
+              [class.selected]="selectedOption === optionIndex"
+              [attr.aria-pressed]="selectedOption === optionIndex"
+              (click)="selectOption(optionIndex)"
+            >
+              <span class="option-letter">{{ optionLetters[optionIndex] }}</span>
+              <span>{{ option }}</span>
+            </button>
+          </div>
+
+          <footer class="question-footer">
+            <span>Select one answer to continue</span>
+            <button
+              class="primary-button submit-button"
+              type="button"
+              [disabled]="selectedOption === null"
+              (click)="submitAnswer()"
+            >
+              {{ isLastQuestion ? 'Submit and view results' : 'Submit and continue' }}
+            </button>
+          </footer>
+        </article>
+      </section>
+    </ng-template>
+  </div>
+</main>
