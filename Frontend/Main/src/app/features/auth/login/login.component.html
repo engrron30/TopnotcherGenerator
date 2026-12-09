@@ -1,1 +1,51 @@
-<p>login works!</p>
+<main class="login-page">
+  <section class="login-panel" aria-labelledby="login-title">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">TG</div>
+      <div class="brand-copy">
+        <p class="brand-name">Topnotcher Generator</p>
+        <p class="brand-caption">ECE LICENSURE REVIEW</p>
+      </div>
+    </div>
+
+    <header class="login-header">
+      <p class="eyebrow"><span aria-hidden="true"></span>Your next chapter starts here</p>
+      <h1 id="login-title">Welcome <span>back.</span></h1>
+      <p>Sign in to pick up where you left off and keep your ECE review on track.</p>
+    </header>
+
+    <form class="login-form">
+      <div class="form-field">
+        <label for="email">Email address</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="you@example.com"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Enter your password"
+          required
+        />
+      </div>
+
+      <button class="sign-in-button" type="button">Sign in to your account</button>
+      <button class="sign-in-button guest-button" type="button" routerLink="/tests">Sign in as guest</button>
+    </form>
+
+    <footer class="login-footer">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>Made for focused ECE licensure review</span>
+    </footer>
+  </section>
+</main>
