@@ -73,8 +73,7 @@
 }
 
 .brand-caption,
-.eyebrow,
-.page-note {
+.eyebrow {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 }
 
@@ -198,6 +197,18 @@
 .sign-in-button:focus-visible {
   outline: 3px solid rgba(141, 225, 221, 0.45);
   outline-offset: 3px;
+}
+
+.guest-button {
+  color: #172338;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+}
+
+.guest-button:hover {
+  filter: none;
+  background: #edf2f7;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
 }
 
 .login-footer {
